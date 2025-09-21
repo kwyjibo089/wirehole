@@ -9,7 +9,7 @@ networks:
 
 services:
   unbound:
-    image: mvance/unbound:latest
+    image: mvance/unbound-rpi:latest
     container_name: unbound
     restart: unless-stopped
     hostname: unbound
@@ -21,14 +21,14 @@ services:
     depends_on:
       - unbound
     container_name: pihole
-    image: pihole/pihole:2023.10.0
+    image: pihole/pihole:latest
     hostname: pihole
     restart: unless-stopped
     dns:
       - 127.0.0.1
       - 10.2.0.200 # Points to unbound
     environment:
-      TZ: "Europe/Istanbul"
+      TZ: "Europe/Zurich"
       WEBPASSWORD: ${PIHOLE_PASSWORD} # Blank password - Can be whatever you want.
       ServerIP: 10.2.0.100 # Internal IP of pihole
       DNS1: 10.2.0.200 # Unbound IP
